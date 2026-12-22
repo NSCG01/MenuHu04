@@ -1,0 +1,29 @@
+@model IEnumerable<MenuHu04.Models.Producto>
+@{
+    ViewData["Title"] = "Menú del estudiante";
+}
+<h2>Menú disponible</h2>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Por el momento no hay productos activos en el menú.</div>
+}
+else
+{
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Nombre</td>
+                    <td>Q @item.Precio.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
